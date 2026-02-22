@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
 
 const platforms = [
   { id: "twitter", icon: "🐦", label: "Twitter Thread" },
@@ -36,24 +37,33 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white">
       <nav className="flex items-center justify-between px-8 py-5 border-b border-white/10">
-        <h1 className="text-xl font-bold text-purple-400">Repurpose AI</h1>
-        <div className="flex gap-4">
-          <button className="text-sm text-gray-400 hover:text-white transition">Login</button>
-          <button className="text-sm bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full transition">
-            Get Started
-          </button>
+        <h1 className="text-xl font-bold text-purple-400">ContentHub</h1>
+        <div className="flex gap-4 items-center">
+          <SignedOut>
+            <SignInButton mode="modal">
+              <button className="text-sm text-gray-400 hover:text-white transition">Login</button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <button className="text-sm bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full transition">
+                Get Started
+              </button>
+            </SignUpButton>
+          </SignedOut>
+          <SignedIn>
+            <UserButton afterSignOutUrl="/" />
+          </SignedIn>
         </div>
       </nav>
 
       <section className="flex flex-col items-center justify-center text-center px-4 py-16">
         <span className="text-xs bg-purple-900/50 text-purple-300 px-3 py-1 rounded-full mb-6">
-          Powered by Claude AI
+          Powered by Clerk
         </span>
         <h2 className="text-5xl font-extrabold leading-tight max-w-3xl mb-6">
-          Repurpose Your Content <span className="text-purple-400">10x Faster</span>
+          One Post, <span className="text-purple-400">Every Platform</span>
         </h2>
         <p className="text-gray-400 text-lg max-w-xl mb-10">
-          Paste any blog post or article and instantly generate Twitter threads, LinkedIn posts, Instagram captions, and newsletters.
+          Paste any content and instantly transform it into Twitter threads, LinkedIn posts, Instagram captions, and newsletters in seconds.
         </p>
       </section>
 
